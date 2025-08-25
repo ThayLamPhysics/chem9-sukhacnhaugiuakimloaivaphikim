@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài học Hóa Học lớp 9 - Thầy Lâm</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax CDN and Configuration -->
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+          },
+          svg: {
+            fontCache: 'global'
+          },
+          chtml: {
+            fontURL: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2'
+          }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        /* Custom styles for the page */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB; /* Light gray background */
+        }
+
+        /* Custom gradient for primary button for 2/9 theme */
+        .btn-gradient {
+            background-image: linear-gradient(to right, #EF4444, #B91C1C);
+        }
+
+        /* Custom animation for splash screen */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Styling for active tab for 2/9 theme */
+        .tab-active {
+            border-color: #DC2626;
+            color: #DC2626;
+            background-color: #FEE2E2;
+        }
+
+        /* Styling for quiz option feedback */
+        .option-correct {
+            background-color: #FEF9C3 !important; /* Light yellow */
+            border-color: #F59E0B !important; /* Amber */
+        }
+        .option-wrong {
+            background-color: #FEE2E2 !important; /* Light red */
+            border-color: #EF4444 !important; /* Red */
+        }
+        
+        /* Styling for flagged question indicator */
+        .flag-active {
+            color: #F59E0B;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- =========== Splash Screen ("Bìa sách") - 2/9 Theme =========== -->
+    <div id="splash-screen" class="fixed inset-0 bg-cover bg-center z-50" style="background-image: url('https://marketplace.canva.com/_8p0Q/MAEEFj_8p0Q/1/tl/canva-vietnam-flag-MAEEFj_8p0Q.jpg');">
+        
+        <!-- Fullscreen Frosted Glass Overlay -->
+        <div class="absolute inset-0 w-full h-full bg-black/20 backdrop-blur-sm"></div>
+
+        <!-- Content Container -->
+        <div class="relative z-10 flex flex-col items-center justify-center h-full p-4">
+            <!-- Advertisement -->
+            <div id="ad-banner" class="absolute top-4 right-4 bg-white p-2 rounded-lg shadow-lg max-w-xs w-full transition-opacity duration-300 fade-in">
+                <button id="close-ad" class="absolute -top-2 -right-2 bg-gray-700 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">&times;</button>
+                <img src="https://i.imgur.com/Um9A9jp.png" alt="Quảng cáo" class="w-full h-auto rounded-md" onerror="this.onerror=null;this.src='https://placehold.co/300x150/cccccc/ffffff?text=Image+Not+Found';">
+            </div>
+
+            <!-- Text Content -->
+            <div class="text-center fade-in">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Bài học Hóa Học Lớp 9</h1>
+                <h2 class="text-2xl md:text-3xl text-yellow-300 mb-4" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Sự Khác Nhau Giữa Kim Loại và Phi Kim</h2>
+                <p class="text-lg text-gray-200 mb-8">Với Thầy Lâm</p>
+                <button id="start-button" class="text-white font-bold py-3 px-10 rounded-full btn-gradient shadow-lg transform hover:scale-105 hover:shadow-2xl transition-all duration-300 ease-in-out">
+                    Bắt đầu học
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========== Main Content =========== -->
+    <main id="main-content" class="hidden max-w-5xl mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-red-700">Kim Loại và Phi Kim: Một Câu Chuyện Của Sự Cho và Nhận</h1>
+            <p class="text-md text-gray-600 mt-2">Bài giảng của Thầy Lâm</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="flex justify-center space-x-2 md:space-x-4 mb-8 border-b-2 border-gray-200 pb-2">
+            <button class="tab-btn py-2 px-4 font-semibold rounded-t-lg border-b-4 border-transparent transition-colors duration-300" data-tab="intro">Giới thiệu</button>
+            <button class="tab-btn py-2 px-4 font-semibold rounded-t-lg border-b-4 border-transparent transition-colors duration-300" data-tab="applications">Ứng dụng Phi kim</button>
+            <button class="tab-btn py-2 px-4 font-semibold rounded-t-lg border-b-4 border-transparent transition-colors duration-300" data-tab="differences">Sự khác nhau</button>
+            <button class="tab-btn py-2 px-4 font-semibold rounded-t-lg border-b-4 border-transparent transition-colors duration-300" data-tab="quiz">Kiểm tra</button>
+        </nav>
+
+        <!-- Tab Content -->
+        <div id="tab-content" class="bg-white p-6 rounded-2xl shadow-lg">
+
+            <!-- Tab: Giới thiệu -->
+            <div id="intro" class="tab-pane">
+                <h2 class="text-2xl font-bold text-red-600 mb-4">Lời chào từ Thầy Lâm</h2>
+                <div class="space-y-4 text-gray-700 leading-relaxed">
+                    <p>Chào các em, thầy là Thầy Lâm đây!</p>
+                    <p>Hôm nay, chúng ta sẽ cùng nhau khám phá một câu chuyện ngụ ngôn thú vị trong thế giới hóa học. Hãy tưởng tượng vương quốc Nguyên Tố được cai trị bởi hai gia tộc lớn: gia tộc **Kim Loại** hào phóng và gia tộc **Phi Kim** tinh anh.</p>
+                    <p>Gia tộc Kim Loại, với bản tính rộng rãi, luôn sẵn lòng "cho đi" những electron ở lớp ngoài cùng của mình. Trong khi đó, gia tộc Phi Kim lại rất khéo léo và luôn muốn "nhận thêm" electron để hoàn thiện bản thân. Sự "cho" và "nhận" này đã tạo nên vô số hợp chất kỳ diệu, định hình nên thế giới vật chất quanh ta.</p>
+                    <p>Qua bài học này, chúng ta sẽ tìm hiểu xem hai gia tộc này khác nhau như thế nào, và những ứng dụng tuyệt vời mà họ mang lại cho cuộc sống. Nào, hãy cùng bắt đầu cuộc hành trình nhé!</p>
+                </div>
+            </div>
+
+            <!-- Tab: Ứng dụng của một số phi kim quan trọng -->
+            <div id="applications" class="tab-pane hidden">
+                <h2 class="text-2xl font-bold text-red-600 mb-4">Ứng dụng của một số Phi kim quan trọng</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-yellow-600">1. Carbon ($C$)</h3>
+                        <p>Carbon tồn tại ở nhiều dạng thù hình, mỗi dạng có cấu trúc và tính chất riêng biệt, dẫn đến những ứng dụng vô cùng đa dạng.</p>
+                        <ul class="list-none space-y-3 pl-2">
+                            <li>
+                                <strong>Kim cương (Diamond):</strong>
+                                <ul class="list-disc list-inside text-sm space-y-1 pl-2">
+                                    <li><strong>Cấu trúc:</strong> Tinh thể lập phương, mỗi nguyên tử C liên kết cộng hóa trị với 4 nguyên tử C khác (lai hóa $sp^3$).</li>
+                                    <li><strong>Tính chất & Ứng dụng:</strong> Cứng nhất trong tự nhiên, trong suốt, cách điện. Dùng làm đồ trang sức, mũi khoan, dao cắt kính.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong>Than chì (Graphite):</strong>
+                                 <ul class="list-disc list-inside text-sm space-y-1 pl-2">
+                                    <li><strong>Cấu trúc:</strong> Cấu trúc lớp, các nguyên tử C liên kết $sp^2$ trong lớp, liên kết Van der Waals yếu giữa các lớp.</li>
+                                    <li><strong>Tính chất & Ứng dụng:</strong> Mềm, dẫn điện tốt, màu đen xám. Dùng làm điện cực, ruột bút chì, chất bôi trơn.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong>Carbon vô định hình (Amorphous Carbon):</strong>
+                                 <ul class="list-disc list-inside text-sm space-y-1 pl-2">
+                                    <li><strong>Cấu trúc:</strong> Không có cấu trúc tinh thể xác định.</li>
+                                    <li><strong>Ví dụ & Ứng dụng:</strong> Than gỗ, than hoạt tính (dùng trong mặt nạ phòng độc, khử mùi), muội than, than cốc (nhiên liệu trong luyện kim).</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-semibold text-yellow-600 mt-6">2. Lưu huỳnh ($S$)</h3>
+                        <p>Lưu huỳnh là nguyên liệu quan trọng cho nhiều ngành công nghiệp.</p>
+                         <ul class="list-disc list-inside space-y-1 pl-2">
+                            <li>Sản xuất <strong>sulfuric acid ($H_2SO_4$)</strong>, một trong những hóa chất cơ bản nhất.</li>
+                            <li><strong>Lưu hóa cao su</strong> để tăng độ bền, đàn hồi.</li>
+                            <li>Sản xuất dược phẩm, thuốc diệt nấm, pháo hoa và diêm.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold text-yellow-600 mt-6">3. Chlorine ($Cl_2$)</h3>
+                        <p>Chlorine có tính oxi hóa mạnh nên có nhiều ứng dụng trong đời sống và công nghiệp.</p>
+                        <ul class="list-disc list-inside space-y-1 pl-2">
+                            <li>Khử trùng nước sinh hoạt, nước bể bơi.</li>
+                            <li>Sản xuất nước Javel, chất tẩy trắng vải, sợi, bột giấy.</li>
+                            <li>Là nguyên liệu điều chế nhựa PVC, chất dẻo.</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-col items-center justify-center bg-red-50 rounded-lg p-4">
+                        <h4 class="font-semibold mb-2">Mô phỏng: Cấu trúc các dạng thù hình của Carbon</h4>
+                        <svg id="svg-carbon-allotropes" width="100%" height="250" viewBox="0 0 300 180">
+                            <!-- Diamond structure -->
+                            <g id="diamond-group">
+                                <text x="60" y="20" text-anchor="middle" font-weight="bold">Kim cương</text>
+                            </g>
+                            <!-- Graphite structure -->
+                            <g id="graphite-group">
+                                <text x="220" y="20" text-anchor="middle" font-weight="bold">Than chì</text>
+                            </g>
+                        </svg>
+                        <p class="text-sm text-center text-gray-600 mt-2">Cấu trúc sắp xếp khác nhau của các nguyên tử Carbon tạo ra các tính chất vật lý khác biệt.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Sự khác nhau giữa phi kim và kim loại -->
+            <div id="differences" class="tab-pane hidden">
+                <h2 class="text-2xl font-bold text-red-600 mb-4">Sự khác nhau cơ bản giữa Kim loại và Phi kim</h2>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-yellow-600 mb-2">1. Sự khác nhau về tính chất vật lí</h3>
+                        <p class="mb-4">Sự khác biệt về "ngoại hình" và "thói quen" của hai gia tộc này rất rõ rệt:</p>
+                        <ul class="list-disc list-inside space-y-2 pl-2">
+                            <li><strong>Tính dẫn điện:</strong> Gia tộc Kim loại rất "hòa đồng", các electron của họ di chuyển tự do nên dẫn điện tốt. Ngược lại, gia tộc Phi kim (trừ than chì) khá "khép kín", electron ít di chuyển nên thường không dẫn điện.</li>
+                            <li><strong>Trạng thái:</strong> Ở điều kiện thường, hầu hết Kim loại đều ở thể rắn (trừ Thủy ngân lỏng), trong khi Phi kim có thể tồn tại ở cả ba trạng thái: khí (oxygen, nitrogen), lỏng (bromine) và rắn (carbon, lưu huỳnh).</li>
+                            <li><strong>Nhiệt độ nóng chảy:</strong> Phần lớn phi kim có nhiệt độ nóng chảy, nhiệt độ sôi thấp hơn kim loại.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-yellow-600 mb-2">2. Sự khác nhau về tính chất hóa học</h3>
+                        <p class="mb-4">Đây là điểm khác biệt cốt lõi, thể hiện bản chất "cho đi" của Kim loại và "nhận về" của Phi kim:</p>
+                        <ul class="list-disc list-inside space-y-2 pl-2">
+                            <li><strong>Phản ứng với nhau:</strong> Kim loại dễ dàng <strong>nhường electron</strong> tạo ion dương, còn Phi kim lại dễ <strong>nhận electron</strong> để tạo ion âm.
+                                <br><em>Ví dụ:</em> $2Na + Cl_2 \rightarrow 2NaCl$
+                            </li>
+                            <li><strong>Phản ứng với oxygen:</strong> Khi kết hợp với Oxygen, Kim loại thường tạo ra <strong>oxide base</strong> (như $2Mg + O_2 \rightarrow 2MgO$), còn Phi kim lại tạo thành <strong>oxide acid</strong> (như $S + O_2 \rightarrow SO_2$).</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-col items-center justify-center bg-yellow-50 rounded-lg p-4 mt-6">
+                        <h4 class="font-semibold mb-2">Mô phỏng: Phản ứng đặc trưng</h4>
+                        <svg id="svg-reactions" width="100%" height="200" viewBox="0 0 300 150">
+                            <!-- Left side: Ion formation -->
+                            <text x="75" y="15" text-anchor="middle" font-size="10">Kim loại + Phi kim</text>
+                            <circle cx="40" cy="75" r="20" fill="#A7F3D0" stroke="#10B981" stroke-width="1.5"/>
+                            <text x="40" y="80" text-anchor="middle" font-size="12" font-weight="bold">Na</text>
+                            <circle cx="110" cy="75" r="20" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.5"/>
+                            <text x="110" y="80" text-anchor="middle" font-size="12" font-weight="bold">Cl</text>
+                            <circle id="electron-ion" cx="63" cy="75" r="4" fill="#3B82F6"/>
+                            
+                            <!-- Right side: Oxide formation -->
+                            <text x="225" y="15" text-anchor="middle" font-size="10">Tác dụng với Oxygen</text>
+                            <circle cx="190" cy="50" r="20" fill="#A7F3D0" stroke="#10B981" stroke-width="1.5"/>
+                            <text x="190" y="55" text-anchor="middle" font-size="12" font-weight="bold">Mg</text>
+                            <circle cx="190" cy="110" r="20" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.5"/>
+                            <text x="190" y="115" text-anchor="middle" font-size="12" font-weight="bold">S</text>
+                            <circle id="oxygen-atom" cx="260" cy="80" r="15" fill="#F87171" stroke="#DC2626" stroke-width="1.5"/>
+                            <text x="260" y="84" text-anchor="middle" font-size="12" font-weight="bold">O</text>
+                        </svg>
+                        <p class="text-sm text-center text-gray-600 mt-2">Bên trái: Na nhường electron cho Cl. Bên phải: Cả Mg và S đều tương tác với O.</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Tab: Kiểm tra -->
+            <div id="quiz" class="tab-pane hidden">
+                <h2 class="text-2xl font-bold text-red-600 mb-4">Bài kiểm tra tương tác</h2>
+                <p class="mb-4">Hãy làm bài kiểm tra dưới đây để củng cố kiến thức nhé!</p>
+                <div class="w-full aspect-w-4 aspect-h-3 md:aspect-w-16 md:aspect-h-9">
+                     <iframe class="w-full h-[70vh] border-0 rounded-lg shadow-md" src="https://sukhacnhaugiuakimloaivaphikim.netlify.app/" title="Bài kiểm tra tương tác"></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- General Page Logic ---
+        const startButton = document.getElementById('start-button');
+        const splashScreen = document.getElementById('splash-screen');
+        const mainContent = document.getElementById('main-content');
+        const adBanner = document.getElementById('ad-banner');
+        const closeAdButton = document.getElementById('close-ad');
+
+        startButton.addEventListener('click', () => {
+            splashScreen.style.display = 'none';
+            mainContent.classList.remove('hidden');
+            mainContent.classList.add('fade-in');
+            showTab('intro'); // Show intro tab by default
+        });
+
+        closeAdButton.addEventListener('click', () => {
+            adBanner.style.display = 'none';
+        });
+
+        // --- Tab Navigation Logic ---
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+
+        function showTab(tabId) {
+            tabButtons.forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('tab-active');
+                } else {
+                    btn.classList.remove('tab-active');
+                }
+            });
+
+            tabPanes.forEach(pane => {
+                if (pane.id === tabId) {
+                    pane.classList.remove('hidden');
+                } else {
+                    pane.classList.add('hidden');
+                }
+            });
+            
+            // Trigger animations when tab is shown
+            if (tabId === 'applications') {
+                startCarbonAllotropesAnimation();
+            }
+            if (tabId === 'differences') {
+                startReactionsAnimation();
+            }
+        }
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                showTab(button.dataset.tab);
+            });
+        });
+
+        // --- SVG Animation Logic ---
+        function startCarbonAllotropesAnimation() {
+            const svg = document.getElementById('svg-carbon-allotropes');
+            const diamondGroup = document.getElementById('diamond-group');
+            const graphiteGroup = document.getElementById('graphite-group');
+
+            // Clear previous elements
+            diamondGroup.innerHTML = '<text x="60" y="20" text-anchor="middle" font-weight="bold">Kim cương</text>';
+            graphiteGroup.innerHTML = '<text x="220" y="20" text-anchor="middle" font-weight="bold">Than chì</text>';
+
+            // Create Diamond Structure (simplified tetrahedron)
+            const d_points = [
+                { x: 60, y: 60 }, { x: 40, y: 100 },
+                { x: 80, y: 100 }, { x: 60, y: 140 }
+            ];
+            const d_lines = [[0, 1], [0, 2], [0, 3], [1, 2]];
+
+            d_lines.forEach(line => {
+                const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                l.setAttribute('x1', d_points[line[0]].x);
+                l.setAttribute('y1', d_points[line[0]].y);
+                l.setAttribute('x2', d_points[line[1]].x);
+                l.setAttribute('y2', d_points[line[1]].y);
+                l.setAttribute('stroke', '#333');
+                l.setAttribute('stroke-width', '1.5');
+                diamondGroup.appendChild(l);
+            });
+            d_points.forEach(p => {
+                const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                c.setAttribute('cx', p.x);
+                c.setAttribute('cy', p.y);
+                c.setAttribute('r', '5');
+                c.setAttribute('fill', '#4A5568');
+                diamondGroup.appendChild(c);
+            });
+
+            // Create Graphite Structure (simplified layers)
+            for (let layer = 0; layer < 2; layer++) {
+                const y_offset = layer * 50;
+                const g_points = [
+                    { x: 190, y: 50 + y_offset }, { x: 220, y: 50 + y_offset }, { x: 250, y: 50 + y_offset },
+                    { x: 175, y: 80 + y_offset }, { x: 205, y: 80 + y_offset }, { x: 235, y: 80 + y_offset }, { x: 265, y: 80 + y_offset }
+                ];
+                 g_points.forEach(p => {
+                    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    c.setAttribute('cx', p.x);
+                    c.setAttribute('cy', p.y);
+                    c.setAttribute('r', '5');
+                    c.setAttribute('fill', '#4A5568');
+                    graphiteGroup.appendChild(c);
+                });
+            }
+             // Dashed lines between layers
+            for(let i=0; i<3; i++) {
+                const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                l.setAttribute('x1', 190 + i*30);
+                l.setAttribute('y1', 50);
+                l.setAttribute('x2', 175 + i*30);
+                l.setAttribute('y2', 130);
+                l.setAttribute('stroke', '#A0AEC0');
+                l.setAttribute('stroke-width', '1');
+                l.setAttribute('stroke-dasharray', '2,2');
+                graphiteGroup.appendChild(l);
+            }
+        }
+
+        let reactionsAnimationId;
+        function startReactionsAnimation() {
+            cancelAnimationFrame(reactionsAnimationId);
+            const electronIon = document.getElementById('electron-ion');
+            const oxygenAtom = document.getElementById('oxygen-atom');
+            let start = null;
+            const duration = 3000;
+
+            function animate(timestamp) {
+                if (!start) start = timestamp;
+                const progress = (timestamp - start) % duration;
+                const ratio = progress / duration;
+                
+                // Animate electron transfer
+                const startX_ion = 63;
+                const endX_ion = 87;
+                const currentX_ion = startX_ion + (endX_ion - startX_ion) * Math.sin(ratio * Math.PI);
+                electronIon.setAttribute('cx', currentX_ion);
+
+                // Animate oxygen atom moving between Mg and S
+                const startY_oxy = 50;
+                const endY_oxy = 110;
+                const currentY_oxy = startY_oxy + (endY_oxy - startY_oxy) * (0.5 - 0.5 * Math.cos(ratio * 2 * Math.PI));
+                const startX_oxy = 260;
+                const endX_oxy = 215;
+                 const currentX_oxy = startX_oxy + (endX_oxy - startX_oxy) * (0.5 - 0.5 * Math.cos(ratio * Math.PI));
+
+                oxygenAtom.setAttribute('cy', currentY_oxy);
+                oxygenAtom.setAttribute('cx', currentX_oxy);
+
+                reactionsAnimationId = requestAnimationFrame(animate);
+            }
+            reactionsAnimationId = requestAnimationFrame(animate);
+        }
+        
+        // Initial call
+        showTab('intro');
+    });
+    </script>
+</body>
+</html>
